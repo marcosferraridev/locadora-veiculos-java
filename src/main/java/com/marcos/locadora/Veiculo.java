@@ -29,7 +29,7 @@ public abstract class Veiculo {
         if (isDisponivel()) {
             System.out.println("Veículo disponível!");
         } else {
-            System.out.println("Veículo alugado!");
+            System.out.println("Veículo Indisponivel!");
         }
     }
 
@@ -55,7 +55,7 @@ public abstract class Veiculo {
         return valordiaria;
     }
 
-    public void setValordiaria(double valordiaria) {
+    protected void setValordiaria(double valordiaria) {
         this.valordiaria = valordiaria;
     }
 

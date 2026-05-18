@@ -19,9 +19,9 @@ public class Caminhao extends Veiculo implements Locavel {
     public void alugar(){
         if(isDisponivel()){
             setDisponivel(false);
-            System.out.println("Caminhão alugado!");
+            System.out.println(getModelo() + " alugado!");
         } else {
-            System.out.println("Caminhão indisponivel!");
+            System.out.println(getModelo() + " Indisponivel!");
         }
     }
 
@@ -32,12 +32,13 @@ public class Caminhao extends Veiculo implements Locavel {
 
     @Override
     public void exibir(){
-        System.out.println("--CAMINHÃO--");
+        System.out.println("\n--CAMINHÃO--\n");
         System.out.println("Modelo: " + getModelo());
         System.out.println("Marca: " + getMarca());
         System.out.println("Placa: " + getPlaca());
         System.out.println("Ano: " + getAno());
         System.out.println("Carga: " + tipoCarga);
         System.out.println("Valor da diária: " + getValordiaria());
+        exibirDisponibilidade();
     }
 }

@@ -19,9 +19,9 @@ public class Moto extends Veiculo implements Locavel {
     public void alugar(){
         if(isDisponivel()){
             setDisponivel(false);
-            System.out.println("Moto alugada!");
+            System.out.println(getModelo() + " alugado!");
         } else {
-            System.out.println("Moto indisponivel!");
+            System.out.println(getModelo() + " Indisponivel!");
         }
     }
 
@@ -33,12 +33,13 @@ public class Moto extends Veiculo implements Locavel {
 
     @Override
     public void exibir(){
-        System.out.println("--MOTO--");
+        System.out.println("\n--MOTO--\n");
         System.out.println("Modelo: " + getModelo());
         System.out.println("Marca: " + getMarca());
         System.out.println("Placa: " + getPlaca());
         System.out.println("Ano: " + getAno());
         System.out.println("Cilindrada: " + cilindrada);
         System.out.println("Valor da diária: " + getValordiaria());
+        exibirDisponibilidade();
     }
 }

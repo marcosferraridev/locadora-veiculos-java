@@ -17,9 +17,9 @@ public class Carro extends Veiculo implements Locavel {
     public void alugar(){
         if(isDisponivel()){
             setDisponivel(false);
-            System.out.println("Carro alugado!");
+            System.out.println(getModelo() + " alugado!");
         } else {
-            System.out.println("Carro indisponivel!");
+            System.out.println(getModelo() + " Indisponivel!");
         }
     }
 
@@ -33,12 +33,13 @@ public class Carro extends Veiculo implements Locavel {
     //sobscreve o metodo da classe abstrata
     @Override
     public void exibir(){
-        System.out.println("--CARRO--");
+        System.out.println("\n--CARRO--\n");
         System.out.println("Modelo: " + getModelo());
         System.out.println("Marca: " + getMarca());
         System.out.println("Placa: " + getPlaca());
         System.out.println("Ano: " + getAno());
         System.out.println("Valor da diária: " + getValordiaria());
+        exibirDisponibilidade();
     }
 
 
