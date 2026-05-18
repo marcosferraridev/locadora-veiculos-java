@@ -10,6 +10,7 @@ public class Menu {
     private ArrayList<Veiculo> veiculos = new ArrayList<>();
 
     private void cadastrarVeiculo(){
+
         System.out.println("1 - Carro");
         System.out.println("2 - Moto");
         System.out.println("3 - Caminhão");
@@ -35,10 +36,11 @@ public class Menu {
         double valorDiaria = scanner.nextDouble();
         scanner.nextLine();
 
-
         if(tipo == 1){
+
             Carro novoCarro = new Carro(modelo, marca, placa, ano, valorDiaria);
             veiculos.add(novoCarro);
+
         } else if (tipo == 2) {
 
             System.out.println("Cilindradas: ");
@@ -46,6 +48,7 @@ public class Menu {
 
             Moto novaMoto = new Moto(modelo, marca, placa, ano, valorDiaria, cilindradas);
             veiculos.add(novaMoto);
+
         } else if (tipo == 3){
 
             System.out.println("Tipo de carga: ");
@@ -53,6 +56,7 @@ public class Menu {
 
             Caminhao novoCaminhao = new Caminhao(modelo, marca, placa, ano, valorDiaria, tipoCarga);
             veiculos.add(novoCaminhao);
+
         } else {
             System.out.println("Opção invalida! Tente novamente.");
         }
@@ -119,11 +123,27 @@ public class Menu {
 
     }
 
+    private void devolverVeiculo(){
+        if(veiculos.isEmpty()){
+            System.out.println("Nenhum veiculo cadastrado!");
+        }
+
+        listarVeiculos();
+
+        System.out.println("\nDigite o indice do carro a ser devolvido: ");
+        int indice = scanner.nextInt();
+
+        Veiculo veiculo = veiculos.get(indice);
+
+        ((Locavel) veiculo).devolver();
+    }
+
     public void exibirMenu(){
 
         int opcao;
 
         do {
+
             System.out.println("\n=======MENU LOCADORA=======\n");
             System.out.println("1 - Cadastrar veículo");
             System.out.println("2 - Listar veículos");
@@ -136,6 +156,7 @@ public class Menu {
 
             switch (opcao){
                 case 1:
+                    cadastrarVeiculo();
                     break;
 
                 case 2:
@@ -144,6 +165,14 @@ public class Menu {
 
                 case 3:
                     alugarVeiculo();
+                    break;
+
+                case 4:
+                    devolverVeiculo();
+                    break;
+
+                case 0:
+                    System.out.println("Encerrando sistema...");
                     break;
             }
 
