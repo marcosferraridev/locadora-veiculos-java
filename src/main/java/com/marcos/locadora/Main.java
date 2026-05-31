@@ -1,7 +1,7 @@
 package com.marcos.locadora;
 
 public class Main {
-    static void main() {
+    public static void main(String[] args) {
 
         Menu menu = new Menu();
 

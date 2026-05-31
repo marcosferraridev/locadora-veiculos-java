@@ -81,23 +81,34 @@ public class Menu {
 
     private void alugarVeiculo(){
 
-        if(veiculos.isEmpty()){
-            System.out.println("\nNenhum veiculo cadastrado!\n");
-            return;
-        }
+        try {
+            if(veiculos.isEmpty()){
+                System.out.println("\nNenhum veiculo cadastrado!\n");
+                return;
+            }
 
-        listarVeiculos();
+            listarVeiculos();
 
-        System.out.println("\nDigite o indice do veiculo desejado: ");
-        int indice = scanner.nextInt();
+            System.out.println("\nDigite o indice do veiculo desejado: ");
+            int indice = scanner.nextInt();
 
-        if(indice >= 0 && indice < veiculos.size()){
+            if(indice < 0 || indice >= veiculos.size()){
+                throw new RegraAluguelException("Indice de veiculo invalido para aluguel.");
+            }
 
-            // pega o veículo da lista na posição escolhida
+            // pega o veiculo da lista na posicao escolhida
             Veiculo veiculo = veiculos.get(indice);
+
+            if(!veiculo.isDisponivel()){
+                throw new RegraAluguelException("O veiculo selecionado ja esta alugado.");
+            }
 
             System.out.println("Quantos dias deseja alugar: ");
             int dias = scanner.nextInt();
+
+            if(dias <= 0){
+                throw new RegraAluguelException("A quantidade de dias deve ser maior que zero.");
+            }
 
             double valor = ((Locavel) veiculo).calculoDiaria(dias);
 
@@ -117,8 +128,13 @@ public class Menu {
                 System.out.println("\nPedido cancelado\n!");
             }
 
-        } else {
-            System.out.println("\nEste indice não existe!");
+        } catch (RegraAluguelException e) {
+            System.out.println("\nRegra de negocio: " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("\nErro inesperado durante o aluguel: " + e.getMessage());
+            scanner.nextLine();
+        } finally {
+            System.out.println("Finalizando operacao de aluguel (limpeza/encerramento).");
         }
 
     }
